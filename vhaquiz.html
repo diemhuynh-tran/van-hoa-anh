@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Văn Hóa Anh (2025-2026)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --error: #dc2626;
+            --error-light: #fef2f2;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Stage Selection */
+        .stages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .stage-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .stage-card h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stage-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Quiz Box */
+        .quiz-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: none;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            margin-right: 20px;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            padding: 14px 20px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            background: var(--card-bg);
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-item.correct {
+            background-color: var(--success-light) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .option-item.wrong {
+            background-color: var(--error-light) !important;
+            border-color: var(--error) !important;
+            color: var(--error) !important;
+        }
+
+        .option-item.disabled {
+            pointer-events: none;
+        }
+
+        /* Fill in blank input */
+        .fib-container {
+            margin-top: 15px;
+        }
+
+        .fib-input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .fib-input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Feedback and Buttons */
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .feedback.wrong {
+            display: block;
+            background: var(--error-light);
+            color: var(--error);
+        }
+
+        .action-btns {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button.btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button.btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        button.btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        button.btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            color: var(--text-secondary);
+        }
+
+        button.btn-outline:hover {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        /* Summary Screen */
+        .summary-box {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .summary-box h2 {
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        /* Utility classes */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>TÀI LIỆU ÔN THI HỌC PHẦN: VĂN HÓA ANH</h1>
+        <p>Niên học: 2025-2026 • Trắc nghiệm & Điền từ thông minh</p>
+    </header>
+
+    <div id="selection-screen">
+        <h2 style="margin-bottom: 15px; font-size: 18px;">Chọn Chặng Đường Mục Tiêu Để Ôn Tập:</h2>
+        <div class="stages-container">
+            <div class="stage-card" onclick="startStage(1)">
+                <h3>Chặng 1: Tổng quan UK</h3>
+                <p>Tổng quan Vương Quốc Anh, các quốc gia thành viên & Hệ thống giáo dục trường học.</p>
+            </div>
+            <div class="stage-card" onclick="startStage(2)">
+                <h3>Chặng 2: Đời sống & Thể thao</h3>
+                <p>Ẩm thực, nhà ở truyền thống tại UK, Văn hóa Thể thao, Lễ hội và Thủ đô London.</p>
+            </div>
+            <div class="stage-card" onclick="startStage(3)">
+                <h3>Chặng 3: Khối Anh Ngữ Toàn Cầu</h3>
+                <p>Lịch sử lan tỏa tiếng Anh, Văn hóa Mỹ, Canada, Úc và New Zealand.</p>
+            </div>
+            <div class="stage-card" onclick="startStage(4)">
+                <h3>Chặng 4: Châu Phi & Châu Á</h3>
+                <p>Nam Phi (Apartheid), Đông-Tây Phi, Quốc đảo nói tiếng Anh, Ấn Độ và Pakistan.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz-screen" class="quiz-box">
+        <div class="quiz-header">
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span id="progress-count">Câu hỏi: 0/0</span>
+                    <span id="wrong-pool-text" style="color: var(--error);"></span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+            <span id="chapter-badge" class="badge">Chương</span>
+        </div>
+
+        <div id="question-container">
+            <div id="q-text" class="question-text">Đang tải câu hỏi...</div>
+            
+            <div id="mcq-options" class="options-list"></div>
+
+            <div id="fib-options" class="fib-container hidden">
+                <input type="text" id="fib-input" class="fib-input" placeholder="Nhập câu trả lời chính xác bằng tiếng Anh/Tiếng Việt theo tài liệu...">
+            </div>
+        </div>
+
+        <div id="feedback-box" class="feedback">Phản hồi đáp án</div>
+
+        <div class="action-btns">
+            <button class="btn btn-outline" onclick="backToMenu()">Trở về Menu</button>
+            <button id="next-btn" class="btn btn-primary" onclick="handleNext()">Kiểm tra</button>
+        </div>
+    </div>
+
+    <div id="summary-screen" class="quiz-box summary-box">
+        <h2>🎉 Chúc mừng bạn đã hoàn thành chặng học tập!</h2>
+        <p style="margin: 15px 0 25px 0; color: var(--text-secondary);">Bạn đã vượt qua xuất sắc toàn bộ câu hỏi và sửa chữa toàn bộ các câu trả lời sai của chặng này.</p>
+        <button class="btn btn-primary" onclick="backToMenu()">Tiếp tục ôn chặng khác</button>
+    </div>
+</div>
+
+<script>
+    // TOÀN BỘ DỮ LIỆU CÂU HỎI TRONG FILE TÀI LIỆU CỦA BẠN
+    const allQuestions = [
+        // STAGE 1: Tổng quan về UK & Trường học
+        { type: "mcq", q: "Who is the Head of the State of the UK?", options: ["King Charles III", "Queen Elizabeth II", "Keir Starmer", "Rishi Sunak"], answer: "King Charles III", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "Where does King Charles III live?", options: ["Buckingham Palace", "Windsor Castle", "London Eye", "Tower Bridge"], answer: "Buckingham Palace", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "Who is the Prime Minister (Head of Government) of the UK in 2026?", options: ["Keir Starmer", "Boris Johnson", "Rishi Sunak", "King Charles III"], answer: "Keir Starmer", stage: 1, chapter: "The UK" },
+        { type: "fib", q: "The UK includes 4 countries: England, Scotland, Wales and ...", answer: "Northern Ireland", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What is the name of the national flag of the UK?", options: ["Union Jack", "Stars and Stripes", "Maple Leaf", "Golden Wattle"], answer: "Union Jack", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What is the national anthem of the UK?", options: ["God save the King/Queen", "Auld Lang Syne", "Namaste", "Haka"], answer: "God save the King/Queen", stage: 1, chapter: "The UK" },
+        { type: "fib", q: "What is the traditional New Year song in the UK?", answer: "Auld Lang Syne", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What is the capital city of England (and also the capital of the UK)?", options: ["London", "Edinburgh", "Cardiff", "Belfast"], answer: "London", stage: 1, chapter: "The UK" },
+        { type: "fib", q: "Which city in England is famous for the cathedral named 'York minster'?", answer: "York", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What are Oxford and Cambridge famous for?", options: ["Famous universities and bicycles", "Old castles", "Rugby", "The Beatles"], answer: "Famous universities and bicycles", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "Which city was once an important port city and is famous for The Beatles and Liverpool FC?", options: ["Liverpool", "York", "London", "Stratford-up-avon"], answer: "Liverpool", stage: 1, chapter: "The UK" },
+        { type: "fib", q: "Which famous writer is associated with Stratford-upon-Avon?", answer: "William Shakespeare", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What is the capital city of Scotland?", options: ["Edinburgh", "London", "Cardiff", "Belfast"], answer: "Edinburgh", stage: 1, chapter: "The UK" },
+        { type: "fib", q: "What old castle is Edinburgh famous for?", answer: "Edinburgh Castles", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What is the capital city of Wales?", options: ["Cardiff", "Edinburgh", "London", "Belfast"], answer: "Cardiff", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What sport is Wales famous for beside Cardiff castle?", options: ["Rugby", "Football", "Cricket", "Tennis"], answer: "Rugby", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What is the capital city of Northern Ireland?", options: ["Belfast", "Cardiff", "Edinburgh", "London"], answer: "Belfast", stage: 1, chapter: "The UK" },
+        { type: "fib", q: "Which famous ship was built in Belfast, Northern Ireland?", answer: "Titanic", stage: 1, chapter: "The UK" },
+        { type: "mcq", q: "What age do children in the UK usually start primary school?", options: ["Around 5 years old", "Around 6 years old", "Around 7 years old", "Around 4 years old"], answer: "Around 5 years old", stage: 1, chapter: "Schools" },
+        { type: "fib", q: "What is the name of the national exam students take at the age of 16 in England? (Abbreviation)", answer: "GCSEs", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What do British students usually wear to school?", options: ["A school uniform", "Casual clothes", "Traditional suits", "Suits and ties only"], answer: "A school uniform", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What is the name of the education stage after primary school in the UK?", options: ["Secondary school", "Sixth form", "A-levels", "University"], answer: "Secondary school", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What is the minimum school leaving age in the UK?", options: ["18", "16", "15", "17"], answer: "18", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What do British students call the person who leads a school?", options: ["The headteacher", "The dean", "The director", "The monitor"], answer: "The headteacher", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What subjects are compulsory in most British schools?", options: ["English, Maths, and Science", "English, History, and Art", "Maths, Geography, and Music", "Science, PE, and IT"], answer: "English, Maths, and Science", stage: 1, chapter: "Schools" },
+        { type: "fib", q: "What is the name of the final two years of secondary education (ages 16-18) preparing for A-levels?", answer: "sixth form", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What is the traditional lunch in many British school canteens on Fridays?", options: ["Fish and chips", "Sunday roast", "Beef wellington", "Sandwiches"], answer: "Fish and chips", stage: 1, chapter: "Schools" },
+        { type: "fib", q: "What is the name of Advanced Level qualifications taken at ages 16-18 for university entry?", answer: "A-levels", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What is a 'public school' in the UK?", options: ["A private, fee-paying school", "A free state school", "A school for everyone", "A school for adults"], answer: "A private, fee-paying school", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What time do most British schools start in the morning?", options: ["Around 8:30-9:00 a.m.", "Around 7:00-7:30 a.m.", "Around 8:00 a.m.", "Around 9:30 a.m."], answer: "Around 8:30-9:00 a.m.", stage: 1, chapter: "Schools" },
+        { type: "fib", q: "What do British students usually call their male teacher?", answer: "Sir", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What is the name of the break in the middle of the school morning?", options: ["Break time or morning break", "Lunch time", "Recess interval", "Free time"], answer: "Break time or morning break", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What time do most British schools finish in the afternoon?", options: ["Around 3:00-3:30 p.m.", "Around 4:00-4:30 p.m.", "Around 5:00 p.m.", "Around 12:00 p.m."], answer: "Around 3:00-3:30 p.m.", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "Which school type in the UK requires exam-based entry?", options: ["Grammar schools", "State schools", "Public schools", "Boarding schools"], answer: "Grammar schools", stage: 1, chapter: "Schools" },
+        { type: "mcq", q: "What is the main exam for Primary students at age 11?", options: ["SATs", "GCSEs", "A-levels", "IELTS"], answer: "SATs", stage: 1, chapter: "Schools" },
+
+        // STAGE 2: Food, Home, Sports, Festivals, London
+        { type: "mcq", q: "Which of the following is NOT a typical British food?", options: ["Spicy Curry", "Fish & chips", "Sunday roast", "Beef wellington"], answer: "Spicy Curry", stage: 2, chapter: "Food" },
+        { type: "mcq", q: "What is included in a full English breakfast?", options: ["Eggs, sausages, bacon, beans, toast", "Pancakes with syrup", "Toast and cereal only", "Croissant and coffee"], answer: "Eggs, sausages, bacon, beans, toast", stage: 2, chapter: "Food" },
+        { type: "mcq", q: "What time do British people usually have lunch?", options: ["12:00-1:00", "11:00-12:00", "1:00-2:00", "2:00-3:00"], answer: "12:00-1:00", stage: 2, chapter: "Food" },
+        { type: "mcq", q: "Why do some people consider British food 'boring'?", options: ["They use less spice compared to Asia or Middle Eastern", "They only eat potatoes", "Meals are too small", "Food is too spicy"], answer: "They use less spice compared to Asia or Middle Eastern", stage: 2, chapter: "Food" },
+        { type: "mcq", q: "What type of house is defined as a row of houses connected on both sides?", options: ["Terraced house", "Detached house", "Semi-detached house", "Flat"], answer: "Terraced house", stage: 2, chapter: "Home" },
+        { type: "mcq", q: "What type of house is two houses joined together?", options: ["Semi-detached house", "Detached house", "Terraced house", "Flat"], answer: "Semi-detached house", stage: 2, chapter: "Home" },
+        { type: "fib", q: "What household item can be found in almost every British home for boiling water?", answer: "Electric kettle", stage: 2, chapter: "Home" },
+        { type: "mcq", q: "Which stadium is famous for Football in the UK?", options: ["Wembley", "Wimbledon", "St. Andrew", "Lord’s"], answer: "Wembley", stage: 2, chapter: "Sports" },
+        { type: "mcq", q: "Which place is world-famous for Tennis in the UK?", options: ["Wimbledon", "Wembley", "Henley", "St. Andrew"], answer: "Wimbledon", stage: 2, chapter: "Sports" },
+        { type: "mcq", q: "Lord's is a stadium famous for which sport?", options: ["Cricket", "Football", "Rugby", "Rowing"], answer: "Cricket", stage: 2, chapter: "Sports" },
+        { type: "fib", q: "On what date does Guy Fawkes’ Night (Bonfire Night) take place?", answer: "5th November", stage: 2, chapter: "Festivals" },
+        { type: "mcq", q: "What does Guy Fawkes' Night celebrate?", options: ["The failure of the Gunpowder Plot in 1605", "The birth of King James I", "The invention of fireworks", "The Celtic festival Samhain"], answer: "The failure of the Gunpowder Plot in 1605", stage: 2, chapter: "Festivals" },
+        { type: "mcq", q: "Pancake Day (Shrove Tuesday) is a Christian tradition before which event?", options: ["Lent", "Christmas", "Halloween", "Easter"], answer: "Lent", stage: 2, chapter: "Festivals" },
+        { type: "mcq", q: "Halloween originated from which ancient Celtic festival?", options: ["Samhain", "Gunpowder", "Shrove", "Nowruz"], answer: "Samhain", stage: 2, chapter: "Festivals" },
+        { type: "mcq", q: "What is the traditional color of London buses?", options: ["Red", "Black", "Blue", "Yellow"], answer: "Red", stage: 2, chapter: "London" },
+        { type: "mcq", q: "What is Covent Garden in London known for today?", options: ["Street performers, shops, and restaurants", "A wholesale fruit market only", "Luxury department clothing", "Bermuda Triangle exhibitions"], answer: "Street performers, shops, and restaurants", stage: 2, chapter: "London" },
+        { type: "mcq", q: "When was the luxury department store 'Harrods' founded?", options: ["1849", "1605", "1948", "1997"], answer: "1849", stage: 2, chapter: "London" },
+
+        // STAGE 3: English Spread, USA, Canada, Australia, New Zealand
+        { type: "mcq", q: "Who brought Old English to Britain?", options: ["The Anglo-Saxons", "The French", "The Americans", "The Māori"], answer: "The Anglo-Saxons", stage: 3, chapter: "English Spread" },
+        { type: "mcq", q: "Which language heavily influenced English after the year 1066?", options: ["French", "Spanish", "German", "Arabic"], answer: "French", stage: 3, chapter: "English Spread" },
+        { type: "fib", q: "What is the capital city of the USA?", answer: "Washington, D.C.", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "Which city in the USA is called 'The Big Apple' and is also the largest city?", options: ["New York City", "Washington, D.C.", "Los Angeles", "Ottawa"], answer: "New York City", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "How many states are there in the USA?", options: ["50 states", "48 states", "52 states", "28 states"], answer: "50 states", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "Who was the first president of the USA?", options: ["George Washington", "Barack Obama", "Abraham Lincoln", "King Charles III"], answer: "George Washington", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "Who was the first black president of the USA?", options: ["Barack Obama", "George Washington", "Nelson Mandela", "Bob Marley"], answer: "Barack Obama", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "What is considered the national sport in the USA?", options: ["Baseball", "Ice hockey", "Cricket", "Rugby"], answer: "Baseball", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "What is the capital city of Canada?", options: ["Ottawa", "Toronto", "Quebec", "Montreal"], answer: "Ottawa", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "Which is the largest city in Canada?", options: ["Toronto", "Ottawa", "Quebec", "Vancouver"], answer: "Toronto", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "What is the most popular sport in Canada?", options: ["Ice hockey", "Baseball", "Cricket", "Rugby"], answer: "Ice hockey", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "Where do most people speak French in Canada?", options: ["In Quebec", "In Toronto", "In Ottawa", "In Ontario"], answer: "In Quebec", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "Which item is the national symbol of Canada?", options: ["Maple leaf", "Kiwi bird", "Uluru", "Statue of Liberty"], answer: "Maple leaf", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "True or False: Americans are usually very indirect when they speak.", options: ["True", "False"], answer: "False", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "True or False: Canadians are more likely to say 'sorry' even in small situations.", options: ["True", "False"], answer: "True", stage: 3, chapter: "USA & Canada" },
+        { type: "mcq", q: "What is the position of Australia in terms of size/area in the world?", options: ["6th largest country", "1st largest country", "Biggest country", "10th largest country"], answer: "6th largest country", stage: 3, chapter: "Australia" },
+        { type: "mcq", q: "What is called the 'Outback' in Australia?", options: ["The remote, dry, and rural inland area", "The coastal area", "The capital city", "A traditional food"], answer: "The remote, dry, and rural inland area", stage: 3, chapter: "Australia" },
+        { type: "mcq", q: "What are the Australian native/indigenous people called?", options: ["Aboriginal Australians", "Māori", "Anglo-Saxons", "Indians"], answer: "Aboriginal Australians", stage: 3, chapter: "Australia" },
+        { type: "mcq", q: "What is the capital city of Australia?", options: ["Canberra", "Sydney", "Melbourne", "Auckland"], answer: "Canberra", stage: 3, chapter: "Australia" },
+        { type: "mcq", q: "What is the largest city in Australia?", options: ["Sydney", "Canberra", "Melbourne", "Brisbane"], answer: "Sydney", stage: 3, chapter: "Australia" },
+        { type: "fib", q: "What natural giant rock is called 'the Heart of Australia'?", answer: "Uluru", stage: 3, chapter: "Australia" },
+        { type: "mcq", q: "In Australian slang, what does 'G’day' mean?", options: ["Hello", "Good bye", "Friend", "Thank you"], answer: "Hello", stage: 3, chapter: "Australia" },
+        { type: "mcq", q: "In Australia, what does the word 'mate' mean?", options: ["Friend", "Hello", "Enemy", "Teacher"], answer: "Friend", stage: 3, chapter: "Australia" },
+        { type: "mcq", q: "What is the capital city of New Zealand?", options: ["Wellington", "Auckland", "Canberra", "Christchurch"], answer: "Wellington", stage: 3, chapter: "New Zealand" },
+        { type: "mcq", q: "What is the largest city in New Zealand?", options: ["Auckland", "Wellington", "Sydney", "Queenstown"], answer: "Auckland", stage: 3, chapter: "New Zealand" },
+        { type: "mcq", q: "What famous flightless bird is a national symbol of New Zealand?", options: ["The kiwi", "Kangaroo", "Koala", "Emu"], answer: "The kiwi", stage: 3, chapter: "New Zealand" },
+        { type: "mcq", q: "What is the name of the Indigenous people of New Zealand?", options: ["Māori", "Aboriginal", "Zulu", "Patois"], answer: "Māori", stage: 3, chapter: "New Zealand" },
+        { type: "fib", q: "What is the traditional Māori greeting involving pressing noses together called?", answer: "hongi", stage: 3, chapter: "New Zealand" },
+        { type: "fib", q: "What is the traditional Māori war dance called, often performed before rugby matches?", answer: "haka", stage: 3, chapter: "New Zealand" },
+        { type: "mcq", q: "What movie trilogy was filmed in many beautiful parts of New Zealand?", options: ["The Lord of the Rings", "Titanic", "The Beatles Story", "Harry Potter"], answer: "The Lord of the Rings", stage: 3, chapter: "New Zealand" },
+
+        // STAGE 4: Africa & Asia & Islands
+        { type: "mcq", q: "What was 'The Scramble for Africa'?", options: ["The competition between European countries to control Africa", "A traditional African dance festival", "A race across the Sahara desert", "The end of Apartheid"], answer: "The competition between European countries to control Africa", stage: 4, chapter: "Southern Africa" },
+        { type: "mcq", q: "What was Apartheid in South Africa?", options: ["A system where white and non-white people lived separately", "A special economic mining trade", "A treaty with the British Empire", "A musical festival"], answer: "A system where white and non-white people lived separately", stage: 4, chapter: "Southern Africa" },
+        { type: "mcq", q: "When did Apartheid begin and when did it roughly end?", options: ["Began 1948 - Ended 1990", "Began 1910 - Ended 1960", "Began 1960 - Ended 2011", "Began 1945 - Ended 1994"], answer: "Began 1948 - Ended 1990", stage: 4, chapter: "Southern Africa" },
+        { type: "mcq", q: "Who was South Africa's first Black president elected in 1994?", options: ["Nelson Mandela", "Barack Obama", "George Washington", "King James I"], answer: "Nelson Mandela", stage: 4, chapter: "Southern Africa" },
+        { type: "fib", q: "What is the new name of Swaziland?", answer: "Eswatini", stage: 4, chapter: "Southern Africa" },
+        { type: "mcq", q: "Why is Lesotho known as 'The Kingdom in the Sky'?", options: ["Because it is very mountainous", "Because it has many birds", "Because it is very flat", "Because it is always cloudy"], answer: "Because it is very mountainous", stage: 4, chapter: "Southern Africa" },
+        { type: "fib", q: "Which country is completely surrounded by South Africa?", answer: "Lesotho", stage: 4, chapter: "Southern Africa" },
+        { type: "mcq", q: "What famous desert is located in Namibia?", options: ["The Namib Desert", "The Kalahari Desert", "The Sahara Desert", "The Outback"], answer: "The Namib Desert", stage: 4, chapter: "Namibia" },
+        { type: "mcq", q: "What is the capital city of Namibia?", options: ["Windhoek", "Maseru", "Lusaka", "Gaborone"], answer: "Windhoek", stage: 4, chapter: "Namibia" },
+        { type: "mcq", q: "Zambia and Zimbabwe both share which famous natural waterfall wonder?", options: ["Victoria Falls", "Niagara Falls", "Nile River", "Zambezi Delta"], answer: "Victoria Falls", stage: 4, chapter: "Zambia & Zimbabwe" },
+        { type: "mcq", q: "What major desert covers a large part of Botswana?", options: ["The Kalahari Desert", "The Namib Desert", "The Atacama Desert", "The Sahara Desert"], answer: "The Kalahari Desert", stage: 4, chapter: "Botswana" },
+        { type: "mcq", q: "What is Kenya famous for in international sports?", options: ["Long-distance runners", "Rugby Haka", "Ice hockey", "Baseball"], answer: "Long-distance runners", stage: 4, chapter: "Eastern Africa" },
+        { type: "mcq", q: "What is the largest lake near Uganda?", options: ["Lake Victoria", "Lake Nile", "Lake Hudson", "Lake Superior"], answer: "Lake Victoria", stage: 4, chapter: "Eastern Africa" },
+        { type: "mcq", q: "When did South Sudan become independent?", options: ["In 2011", "In 1994", "In 1948", "In 1997"], answer: "In 2011", stage: 4, chapter: "Sudan" },
+        { type: "mcq", q: "What percentage of Africa's total population do Nigerians make up roughly?", options: ["About 20%", "About 50%", "About 10%", "About 35%"], answer: "About 20%", stage: 4, chapter: "Nigeria" },
+        { type: "mcq", q: "Which city is the economic center and largest city of Nigeria?", options: ["Lagos", "Abuja", "Khartoum", "Freetown"], answer: "Lagos", stage: 4, chapter: "Nigeria" },
+        { type: "fib", q: "What is the name of the colorful traditional cloth from Ghana?", answer: "kente", stage: 4, chapter: "Western Africa" },
+        { type: "mcq", q: "Why is The Gambia called 'The Smiling Coast of Africa'?", options: ["Because of its friendly people and beaches", "Because the river looks like a smile", "Because it is the richest nation", "Because it has no history of war"], answer: "Because of its friendly people and beaches", stage: 4, chapter: "Western Africa" },
+        { type: "mcq", q: "What is special about Liberia's history?", options: ["It was founded by freed African-American slaves", "It was never a colony", "It was founded by the French only", "It has the largest gold mine"], answer: "It was founded by freed African-American slaves", stage: 4, chapter: "Western Africa" },
+        { type: "mcq", q: "What does the term 'blood diamonds' refer to in Sierra Leone/Africa?", options: ["Diamonds connected to war and violence", "Diamonds that are bright red", "Fake diamonds", "Very cheap diamonds"], answer: "Diamonds connected to war and violence", stage: 4, chapter: "Western Africa" },
+        { type: "mcq", q: "Who is the most famous Reggae singer from Jamaica?", options: ["Bob Marley", "Rihanna", "Saint Valentine", "Guy Fawkes"], answer: "Bob Marley", stage: 4, chapter: "Islands" },
+        { type: "mcq", q: "Which famous global pop singer is from Barbados?", options: ["Rihanna", "Bob Marley", "William Shakespeare", "Barack Obama"], answer: "Rihanna", stage: 4, chapter: "Islands" },
+        { type: "mcq", q: "What is Bermuda famous for in popular mystery culture?", options: ["The Bermuda Triangle", "Pink sand beaches only", "The Royal Opera House", "Khajuraho Temples"], answer: "The Bermuda Triangle", stage: 4, chapter: "Islands" },
+        { type: "mcq", q: "Why is English spoken in Malta and Hong Kong?", options: ["Because they were once British colonies", "Because they are close to England", "Because they have no native language", "Because of American music influence"], answer: "Because they were once British colonies", stage: 4, chapter: "Islands" },
+        { type: "mcq", q: "What happened to Hong Kong in the year 1997?", options: ["It was returned from Britain to China", "It became an independent country", "It was colonized by the USA", "It banned the English language"], answer: "It was returned from Britain to China", stage: 4, chapter: "Islands" },
+        { type: "mcq", q: "How many states are there in India?", options: ["28 states", "50 states", "12 states", "30 states"], answer: "28 states", stage: 4, chapter: "India" },
+        { type: "mcq", q: "Which city in India used to be called 'Bombay'?", options: ["Mumbai", "Harare", "Lahore", "Islamabad"], answer: "Mumbai", stage: 4, chapter: "India" },
+        { type: "fib", q: "What is the traditional clothing for Indian women?", answer: "sari", stage: 4, chapter: "India" },
+        { type: "mcq", q: "Match the Indian terms: What are Naan, Chai, and Lassi?", options: ["Naan: flatbread, Chai: tea, Lassi: yogurt drink", "Naan: tea, Chai: bread, Lassi: soup", "Naan: rice, Chai: coffee, Lassi: wine", "Naan: dress, Chai: dance, Lassi: temple"], answer: "Naan: flatbread, Chai: tea, Lassi: yogurt drink", stage: 4, chapter: "India" },
+        { type: "mcq", q: "What is the Festival of Lights in India called?", options: ["Diwali", "Holi", "Nowruz", "Eid"], answer: "Diwali", stage: 4, chapter: "India" },
+        { type: "mcq", q: "What is the Festival of Colors in India called?", options: ["Holi", "Diwali", "Namaste", "Hongi"], answer: "Holi", stage: 4, chapter: "India" },
+        { type: "mcq", q: "Which hand is considered IMPOLITE to use when eating or greeting people in India?", options: ["Left hand", "Right hand", "Both hands", "Neither"], answer: "Left hand", stage: 4, chapter: "India" },
+        { type: "mcq", q: "What is the sacred animal that you must not disrespect in India?", options: ["The cow", "The lion", "The kangaroo", "The hyena"], answer: "The cow", stage: 4, chapter: "India" },
+        { type: "fib", q: "What is the polite traditional way to greet a stranger in India with joined hands?", answer: "Namaste", stage: 4, chapter: "India" },
+        { type: "mcq", q: "When did India split into two countries (India and Pakistan)?", options: ["1947", "1948", "1990", "1905"], answer: "1947", stage: 4, chapter: "Pakistan" },
+        { type: "mcq", q: "What is the most popular religion in Pakistan?", options: ["Islam", "Hinduism", "Buddhism", "Christianity"], answer: "Islam", stage: 4, chapter: "Pakistan" },
+        { type: "fib", q: "What is the name of the traditional clothing worn in Pakistan (loose trousers and long tunic)?", answer: "Shalwar kameez", stage: 4, chapter: "Pakistan" },
+        { type: "mcq", q: "What is Nowruz?", options: ["The Persian New Year celebrating spring", "The Islamic fasting month", "The Festival of lights", "The Māori war dance"], answer: "The Persian New Year celebrating spring", stage: 4, chapter: "Pakistan" },
+        { type: "fib", q: "What is the capital city of Pakistan?", answer: "Islamabad", stage: 4, chapter: "Pakistan" }
+    ];
+
+    // TRẠNG THÁI HỆ THỐNG QUIZ
+    let currentStageQuestions = [];
+    let wrongQuestionsPool = []; // Nơi lưu trữ các câu làm sai để lặp lại
+    let currentQuestionIndex = 0;
+    let isReviewingWrongQuestions = false; 
+    let currentQuestion = null;
+    let selectedOptionElement = null;
+
+    // HÀM KHỞI ĐỘNG CHẶNG
+    function startStage(stageNum) {
+        // Lọc câu hỏi theo chặng
+        currentStageQuestions = allQuestions.filter(q => q.stage === stageNum);
+        // Xáo trộn ngẫu nhiên bộ câu hỏi chính
+        shuffleArray(currentStageQuestions);
+        
+        wrongQuestionsPool = [];
+        currentQuestionIndex = 0;
+        isReviewingWrongQuestions = false;
+
+        // Chuyển màn hình giao diện
+        document.getElementById("selection-screen").style.display = "none";
+        document.getElementById("summary-screen").style.display = "none";
+        document.getElementById("quiz-screen").style.display = "block";
+
+        showQuestion();
+    }
+
+    // HÀM HIỂN THỊ CÂU HỎI
+    function showQuestion() {
+        resetQuestionState();
+        
+        // Xác định câu hỏi hiện tại lấy từ bộ câu chính hay bộ câu sai lặp lại
+        if (!isReviewingWrongQuestions) {
+            currentQuestion = currentStageQuestions[currentQuestionIndex];
+            document.getElementById("wrong-pool-text").innerText = "";
+        } else {
+            currentQuestion = wrongQuestionsPool[0];
+            document.getElementById("wrong-pool-text").innerText = `(⚠️ Đang sửa câu sai còn lại: ${wrongQuestionsPool.length})`;
+        }
+
+        // Cập nhật thông tin tiến độ
+        updateProgressBar();
+        document.getElementById("chapter-badge").innerText = "Chương: " + currentQuestion.chapter;
+        document.getElementById("q-text").innerText = currentQuestion.q;
+
+        // Kết hợp giao diện MCQ và FIB
+        if (currentQuestion.type === "mcq") {
+            document.getElementById("mcq-options").classList.remove("hidden");
+            document.getElementById("fib-options").classList.add("hidden");
+            
+            // Tạo các nút trắc nghiệm và xáo trộn đáp án để không bị học vẹt vị trí
+            let displayOptions = [...currentQuestion.options];
+            if (currentQuestion.options.length > 2) {
+                shuffleArray(displayOptions);
+            }
+
+            displayOptions.forEach(opt => {
+                const div = document.createElement("div");
+                div.className = "option-item";
+                div.innerText = opt;
+                div.onclick = () => selectOption(div);
+                document.getElementById("mcq-options").appendChild(div);
+            });
+            document.getElementById("next-btn").innerText = "Kiểm tra đáp án";
+        } else {
+            document.getElementById("mcq-options").classList.add("hidden");
+            document.getElementById("fib-options").classList.remove("hidden");
+            document.getElementById("fib-input").value = "";
+            document.getElementById("fib-input").disabled = false;
+            document.getElementById("next-btn").innerText = "Nộp câu trả lời";
+        }
+    }
+
+    // RESET TRẠNG THÁI GIAO DIỆN CÂU HỎI
+    function resetQuestionState() {
+        document.getElementById("mcq-options").innerHTML = "";
+        document.getElementById("feedback-box").className = "feedback";
+        document.getElementById("feedback-box").style.display = "none";
+        selectedOptionElement = null;
+    }
+
+    // CẬP NHẬT THANH TIẾN TRÌNH
+    function updateProgressBar() {
+        let total = currentStageQuestions.length;
+        let current = currentQuestionIndex;
+        let percent = (current / total) * 100;
+        
+        if (isReviewingWrongQuestions) {
+            percent = 100;
+            document.getElementById("progress-count").innerText = `Giai đoạn sửa lỗi câu sai`;
+        } else {
+            document.getElementById("progress-count").innerText = `Câu hỏi: ${current + 1}/${total}`;
+        }
+        
+        document.getElementById("progress-fill").style.width = `${percent}%`;
+    }
+
+    // CHỌN ĐÁP ÁN TRẮC NGHIỆM
+    function selectOption(element) {
+        if (document.getElementById("feedback-box").style.display === "block") return; // Đã kiểm tra xong thì khóa chọn
+        
+        const options = document.querySelectorAll(".option-item");
+        options.forEach(opt => opt.style.borderColor = "#e2e8f0");
+        
+        element.style.borderColor = "var(--primary)";
+        selectedOptionElement = element;
+    }
+
+    // XỬ LÝ KHI BẤM NÚT "KIỂM TRA / TIẾP THEO"
+    function handleNext() {
+        const btn = document.getElementById("next-btn");
+        const feedback = document.getElementById("feedback-box");
+
+        // Trạng thái 1: Đang xem phản hồi kết quả -> Bấm để chuyển sang câu tiếp theo
+        if (feedback.style.display === "block") {
+            moveToNextQuestion();
+            return;
+        }
+
+        // Trạng thái 2: Thực hiện kiểm tra đáp án người dùng nhập/chọn
+        let isCorrect = false;
+        let correctAnswer = currentQuestion.answer;
+
+        if (currentQuestion.type === "mcq") {
+            if (!selectedOptionElement) {
+                alert("Vui lòng chọn một đáp án trước!");
+                return;
+            }
+            
+            let userAns = selectedOptionElement.innerText;
+            const items = document.querySelectorAll(".option-item");
+            
+            items.forEach(item => {
+                item.classList.add("disabled");
+                if (item.innerText === correctAnswer) {
+                    item.classList.add("correct");
+                }
+            });
+
+            if (userAns === correctAnswer) {
+                isCorrect = true;
+            } else {
+                selectedOptionElement.classList.add("wrong");
+            }
+        } else {
+            // Dạng Điền Từ (FIB)
+            let userAns = document.getElementById("fib-input").value.trim();
+            if (userAns === "") {
+                alert("Vui lòng nhập từ khóa trả lời!");
+                return;
+            }
+            document.getElementById("fib-input").disabled = true;
+
+            // Kiểm tra không phân biệt chữ hoa chữ thường
+            if (userAns.toLowerCase() === correctAnswer.toLowerCase()) {
+                isCorrect = true;
+            }
+        }
+
+        // ĐƯA VÀO POOL LẶP LẠI NẾU TRẢ LỜI SAI
+        if (isCorrect) {
+            feedback.innerText = "✨ ĐÚNG RỒI! Đáp án chính xác.";
+            feedback.className = "feedback correct";
+            
+            // Nếu đang trong chế độ sửa sai câu lỗi mà làm đúng -> Loại bỏ nó khỏi pool hàng đợi
+            if (isReviewingWrongQuestions) {
+                wrongQuestionsPool.shift();
+            }
+        } else {
+            feedback.innerText = `❌ CHƯA ĐÚNG! Đáp án chuẩn là: ${correctAnswer}`;
+            feedback.className = "feedback wrong";
+
+            // Nếu câu này sai ở lượt đi chính thức -> Cho vào pool để cuối chặng làm lại
+            if (!isReviewingWrongQuestions) {
+                // Kiểm tra xem đã tồn tại trong pool chưa để tránh trùng lặp
+                if (!wrongQuestionsPool.includes(currentQuestion)) {
+                    wrongQuestionsPool.push(currentQuestion);
+                }
+            } else {
+                // Nếu đang trong chế độ sửa sai mà vẫn làm sai tiếp -> Đẩy xuống cuối hàng đợi pool để gặp lại tiếp
+                let failedAgain = wrongQuestionsPool.shift();
+                wrongQuestionsPool.push(failedAgain);
+            }
+        }
+
+        feedback.style.display = "block";
+        btn.innerText = "Câu tiếp theo ➡️";
+    }
+
+    // CHUYỂN CÂU TIẾP THEO HOẶC KẾT THÚC CHẶNG
+    function moveToNextQuestion() {
+        if (!isReviewingWrongQuestions) {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentStageQuestions.length) {
+                showQuestion();
+            } else {
+                // Đã đi hết lượt câu hỏi chính thức ban đầu
+                if (wrongQuestionsPool.length > 0) {
+                    // Chuyển sang chế độ lặp lại các câu trả lời sai
+                    isReviewingWrongQuestions = true;
+                    alert(`Bạn đã đi hết chặng! Bây giờ chúng ta sẽ tự động ôn tập lại ${wrongQuestionsPool.length} câu bạn đã làm chưa đúng cho tới khi thuộc hoàn toàn nhé! 💪`);
+                    showQuestion();
+                } else {
+                    // Không có câu nào sai
+                    finishStage();
+                }
+            }
+        } else {
+            // Đang ở chế độ lặp lại các câu sai
+            if (wrongQuestionsPool.length > 0) {
+                showQuestion();
+            } else {
+                finishStage();
+            }
+        }
+    }
+
+    // HOÀN THÀNH CHẶNG HỌC TẬP MỤC TIÊU
+    function finishStage() {
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("summary-screen").style.display = "block";
+    }
+
+    // QUAY LẠI MENU CHÍNH
+    function backToMenu() {
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("summary-screen").style.display = "none";
+        document.getElementById("selection-screen").style.display = "block";
+    }
+
+    // HÀM TRỘN MẢNG NGẪU NHIÊN (Fisher-Yates)
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+</script>
+
+</body>
+</html>
